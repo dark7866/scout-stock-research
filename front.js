@@ -1,5 +1,12 @@
 function discovered(){
- return (D.opportunities?.cards||[]).map(x=>({...x,name:x.name||row(x.company)?.name||x.chain.at(-1)}));
+ const cards=D.opportunities?.cards||[];
+ // Connect earlier research only for navigation, after the independent run.
+ const previous=cards.filter(x=>x.monitored);
+ const named=cards.filter(x=>!x.monitored).map(x=>{
+   const old=previous.find(y=>y.chain.at(-1)===x.company);
+   return {...x,alias:old?.company,name:x.name||row(x.company)?.name||old?.company||(x.proof.world?x.proof.by:x.chain.at(-1))};
+ });
+ return [...named,...previous.filter(x=>!named.some(y=>y.alias===x.company)).map(x=>({...x,name:x.chain.at(-1)}))];
 }
 function researchNames(q){
  if(!q)return [];
@@ -22,10 +29,18 @@ function homeIdeas(){
  }
  return cards;
 }
+function evidenceTiming(x){
+ if(!x.proof?.world)return "";
+ const later=x.signal.day>x.proof.day;
+ return '<p><b>'+esc(x.proof.by)+' · '+esc(x.proof.day)+'</b> '+esc(x.proof.text.split(" · ")[0])+'</p>'+
+ '<p>'+esc(x.signal.by)+' · '+esc(x.signal.day)+'. '+(later?'This report followed the announcement. It cannot show advance warning.':'The report gives industry context. Verify the commercial connection.')+'</p>'+
+ (x.stage==="Order"?'<small>An order may not convert to shipments, sales or profit.</small>':'');
+}
 function feature(x,full=false){
  const n=x.name||row(x.company)?.name||x.company;
  const info=[x.monitored?"Earlier research":x.signal?.id!=null?"AI discovery":"",x.stage,x.cluster?"Insider cluster":"",x.move!=null?pct(x.move,true)+" · 20 sessions":"",x.attention&&x.attention!=="Insufficient data"?"Attention · "+x.attention:""].filter(Boolean);
  return '<article class="leadTile"><small>'+esc(x.theme)+' · '+esc(x.proof.day)+'</small><h3>'+esc(x.company)+'</h3><div class="leadName">'+esc(n)+'</div><div class="inline">'+tags(info)+'</div><p>'+esc(!full&&x.thesis.length>210?x.thesis.slice(0,207)+"…":x.thesis)+'</p>'+
+ (x.proof.world?(full?evidenceTiming(x):'<p><b>Company update</b> '+esc(x.change)+'</p>'):"")+
  '<p><b>Next check</b> '+esc(x.check)+'</p>'+
  (full?'<p><b>What could go wrong</b> '+esc(x.risk)+'</p>'+(x.chain?'<p>'+x.chain.map(esc).join(" → ")+'</p>':"")+
  (x.monitored?'<p>Scout was already watching this issuer when AI reviewed the evidence. An order alone does not establish revenue or profit.</p>':"")+
@@ -38,11 +53,11 @@ function highlights(cards){
  cards=cards.filter(x=>!x.monitored);
  return cards.filter((x,i)=>cards.findIndex(y=>industry(y)===industry(x))===i).slice(0,3);
 }
-function frontPanel(){
+function opportunityPanel(){
  const cards=homeIdeas();
  if(!cards.length)return "";
  const focus=location.hash.slice(6);
- const selected=cards.find(x=>encodeURIComponent(x.company)===focus);
+ const selected=cards.find(x=>encodeURIComponent(x.company)===focus||(x.alias&&encodeURIComponent(x.alias)===focus));
  if(selected)return '<section class="panel pad front"><a class="link" href="#overview">← All themes</a>'+feature(selected,true)+'</section>';
  const distinct=cards.filter(x=>!x.monitored).filter((x,i,a)=>a.findIndex(y=>y.theme===x.theme)===i);
  return '<section class="panel pad front"><div class="split"><h2>Emerging opportunities</h2><a href="#themes" class="link">Research a topic →</a></div><p>Filing matches show a shared topic and need verification. '+discoveryStatus()+'</p><div class="inline sectors">'+['Highlights',...distinct.map(x=>x.theme)].map((t,i)=>'<button class="small '+(i?"outline":"primary")+'" data-sector="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div><div class="leadTiles">'+(highlights(cards).map(x=>feature(x)).join("")||"<p>No new leads.</p>")+'</div></section>';
@@ -101,7 +116,41 @@ function callCoverage(){
  peers.map(t=>'<div class="rule inline"><b>'+t+'</b>'+calls.filter(x=>x.t===t).map(x=>x.source?.startsWith("https://")?link(x.source,x.day):esc(x.day)).join(" ")+'</div>').join("")+'</details>';
 }
 function outlookPanel(){
+ if(location.hash.startsWith("#idea-")||location.hash==="#sources")return "";
  const r=D.outlook;
  return '<section class="panel pad front outlook"><div class="split"><h2>AI research briefing</h2><small>'+esc(r?r.day+" · "+r.model:"Pending")+'</small></div><p>Selected call excerpts, filings and news. Check the sources before acting. A shared trend alone cannot establish a supplier relationship.</p>'+
  (r?.themes||[]).map((x,i)=>'<details class="rule" '+(i?'':'open')+'><summary>'+esc(x.industry)+'</summary><p>'+esc(x.takeaway)+'</p><p><b>Watch next</b> '+esc(x.check)+'</p><div class="inline">'+x.sources.filter(a=>a.url.startsWith("https://")).map(a=>link(a.url,a.label+" · "+a.day)).join("")+'</div></details>').join("")+callCoverage()+'</section>';
 }
+
+function frontPanel(){
+ if(location.hash==="#sources")return sourceLibrary();
+ return opportunityPanel()+(location.hash.startsWith("#idea-")?"":worldPanel());
+}
+function worldPanel(){
+ const w=D.world;
+ if(!w)return "";
+ const a=w.audit;
+ const leads=discovered().filter(x=>x.proof.world&&!x.monitored);
+ return '<section class="panel pad front world"><div class="split"><h2>International research</h2><a class="link" href="#sources">Browse sources →</a></div>'+
+ '<div class="inline">'+tags([w.releases.length+" company announcements",w.articles.length+" industry articles",leads.length+" supplier "+(leads.length===1?"lead":"leads")])+'</div>'+
+ (a?'<p>On '+esc(a.checked.slice(0,10))+', Scout compared '+a.examined+' records across all sources and sent '+a.submitted+' excerpts to AI. Matching starts with product terms, without a list of target companies.</p>':'')+
+ leads.map(x=>'<div class="rule"><a class="link" href="#idea-'+encodeURIComponent(x.company)+'">'+esc(x.company)+' · Review evidence →</a>'+evidenceTiming(x)+'</div>').join("")+
+ '<small>These sources include companies outside the US stock screen. Verify the listing, market value and financials separately.</small></section>';
+}
+function libraryRows(q="",filter="releases"){
+ const w=D.world;
+ const reviewed=new Set(w.audit?.urls||[]);
+ const terms=q.toLowerCase().trim().split(/ +/);
+ const rows=(filter==="reviewed"?[...w.releases,...w.articles].filter(x=>reviewed.has(x.url)):w[filter]).filter(x=>terms.every(t=>[x.publisher,x.title,x.issuer].join(" ").toLowerCase().includes(t)));
+ return '<p>'+rows.length+' results</p>'+rows.map(x=>'<article class="rule"><small>'+esc(x.day)+' · '+esc(x.publisher)+(x.issuer?' · '+esc(x.issuer):'')+(reviewed.has(x.url)?' · Sent to AI':'')+'</small><div>'+link(x.url,x.title)+'</div></article>').join("");
+}
+function sourceLibrary(){
+ const w=D.world;
+ if(!w)return "";
+ return '<section class="panel pad front world"><a class="link" href="#overview">← Overview</a><h2>International research</h2><p>Search the last 45 days of collected announcements and industry headlines. Open a title to read the original. Some publishers require a subscription.</p>'+
+ '<div class="inline"><select aria-label="Source category" id="libraryType"><option value="releases">Company announcements</option><option value="articles">Industry publications</option><option value="reviewed">Sent to AI in latest scan</option></select><input type="search" id="librarySearch" aria-label="Search sources" placeholder="Company, product or publisher"></div>'+
+ '<details><summary>Feed coverage</summary><p>Counts show matches on each last check. Overlapping entries are combined in the library.</p>'+w.feeds.map(x=>'<div class="rule">'+esc(x.feed)+' · '+esc(x.status)+' · '+x.loaded+' · '+esc(x.checked.slice(0,16))+' UTC</div>').join("")+'</details><div id="libraryResults">'+libraryRows()+'</div></section>';
+}
+document.addEventListener("input",e=>{
+ if(["librarySearch","libraryType"].includes(e.target.id))$("#libraryResults").innerHTML=libraryRows($("#librarySearch").value,$("#libraryType").value);
+});

@@ -1278,3 +1278,10 @@ body{font-size:16px}td,.tabs button,.sub,.foot,.date,.small,.link{font-size:14px
 .outlook details p{line-height:1.55;max-width:92ch}
 .callCoverage{margin-top:12px;border-top:1px solid var(--line)}
 .outlook .inline,.callCoverage .inline{flex-wrap:wrap;gap:12px}
+
+.world .inline{flex-wrap:wrap;margin:12px 0}
+.world .inline>*{max-width:100%;min-width:0}
+.world p{line-height:1.5;max-width:92ch}
+.world summary{cursor:pointer;color:var(--green);padding:8px 0}
+.world article a.link{display:inline;white-space:normal;line-height:1.6}
+.front .sectors button{max-width:100%;height:auto;white-space:normal;padding:8px 12px}
