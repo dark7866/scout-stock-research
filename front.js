@@ -24,7 +24,7 @@ function homeIdeas(){
 }
 function feature(x,full=false){
  const n=x.name||row(x.company)?.name||x.company;
- const info=[x.monitored?"Monitored source":x.signal?.id!=null?"AI discovery":"",x.stage,x.cluster?"Insider cluster":"",x.move!=null?pct(x.move,true)+" · 20 sessions":"",x.attention&&x.attention!=="Insufficient data"?"Attention · "+x.attention:""].filter(Boolean);
+ const info=[x.monitored?"Earlier research":x.signal?.id!=null?"AI discovery":"",x.stage,x.cluster?"Insider cluster":"",x.move!=null?pct(x.move,true)+" · 20 sessions":"",x.attention&&x.attention!=="Insufficient data"?"Attention · "+x.attention:""].filter(Boolean);
  return '<article class="leadTile"><small>'+esc(x.theme)+' · '+esc(x.proof.day)+'</small><h3>'+esc(x.company)+'</h3><div class="leadName">'+esc(n)+'</div><div class="inline">'+tags(info)+'</div><p>'+esc(!full&&x.thesis.length>210?x.thesis.slice(0,207)+"…":x.thesis)+'</p>'+
  '<p><b>Next check</b> '+esc(x.check)+'</p>'+
  (full?'<p><b>What could go wrong</b> '+esc(x.risk)+'</p>'+(x.chain?'<p>'+x.chain.map(esc).join(" → ")+'</p>':"")+
@@ -45,7 +45,7 @@ function frontPanel(){
  const selected=cards.find(x=>encodeURIComponent(x.company)===focus);
  if(selected)return '<section class="panel pad front"><a class="link" href="#overview">← All themes</a>'+feature(selected,true)+'</section>';
  const distinct=cards.filter(x=>!x.monitored).filter((x,i,a)=>a.findIndex(y=>y.theme===x.theme)===i);
- return '<section class="panel pad front"><div class="split"><h2>Emerging opportunities</h2><a href="#themes" class="link">Research a topic →</a></div><p>Highlights exclude monitored sources. Filing matches show a shared topic and need verification. '+discoveryStatus()+'</p><div class="inline sectors">'+['Highlights',...distinct.map(x=>x.theme),...(cards.some(x=>x.monitored)?["Monitored"]:[])].map((t,i)=>'<button class="small '+(i?"outline":"primary")+'" data-sector="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div><div class="leadTiles">'+(highlights(cards).map(x=>feature(x)).join("")||"<p>No new leads. Open Monitored to see earlier research.</p>")+'</div></section>';
+ return '<section class="panel pad front"><div class="split"><h2>Emerging opportunities</h2><a href="#themes" class="link">Research a topic →</a></div><p>Filing matches show a shared topic and need verification. '+discoveryStatus()+'</p><div class="inline sectors">'+['Highlights',...distinct.map(x=>x.theme)].map((t,i)=>'<button class="small '+(i?"outline":"primary")+'" data-sector="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div><div class="leadTiles">'+(highlights(cards).map(x=>feature(x)).join("")||"<p>No new leads.</p>")+'</div></section>';
 }
 document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-sector]");
@@ -53,7 +53,7 @@ document.addEventListener("click",e=>{
  if(!tab)return;
  const cards=homeIdeas();
  document.querySelectorAll("[data-sector]").forEach(b=>b.className="small "+(b===tab?"primary":"outline"));
- $(".leadTiles").innerHTML=(tab.dataset.sector==="Highlights"?highlights(cards):cards.filter(x=>tab.dataset.sector==="Monitored"?x.monitored:!x.monitored&&x.theme===tab.dataset.sector)).map(x=>feature(x)).join("");
+ $(".leadTiles").innerHTML=(tab.dataset.sector==="Highlights"?highlights(cards):cards.filter(x=>!x.monitored&&x.theme===tab.dataset.sector)).map(x=>feature(x)).join("");
 });
 
 function discoveryStatus(){
