@@ -193,18 +193,18 @@ function filingsPanel() {
     Financials: /^(10-|20-F|40-F)/,
     Events: /^[68]-K/,
     Financing: /^([SF]-|424)/,
-    Ownership: /^(4$|.*13[DG])/,
+    Ownership: /^(4(?:\/A)?$|.*13[DG])/,
   };
-  let items = D.intel.filings.filter(
+  let items = ownershipRows().filter(
     (f) =>
       (selectedTicker === "All" || f.t === selectedTicker) &&
       filters[filingType].test(f.form),
   );
   return (
-    '<div class="panel pad"><div class="split"><h2>' +
+    '<div class="panel pad"><p><a class="link" href="#insiders">See insider purchases and multiple buyers →</a></p><div class="split"><h2>' +
     items.length +
     ' filing records</h2><select aria-label="Filter by company" id="issuer">' +
-    ["All", ...D.intel.tracked.slice().sort()]
+    ["All", ...new Set([...D.intel.tracked,...Object.keys(D.insiders?.checks||{})].sort())]
       .map(
         (t) =>
           "<option " +
@@ -214,7 +214,7 @@ function filingsPanel() {
           "</option>",
       )
       .join("") +
-    '</select></div><p>Up to two years of indexed filings via Yahoo Finance. Open the original documents for details. Registration statements can signal possible dilution. Confirm issuance in the filing.</p><div class="inline">' +
+    '</select></div><p>Up to two years of filings via Yahoo Finance and 180 days of SEC Form 4 records. Open the original documents for details. Registration statements can signal possible dilution. Confirm issuance in the filing.</p><div class="inline">' +
     Object.keys(filters)
       .map((k) =>
         btn(
@@ -235,6 +235,7 @@ function renderResearch() {
   const pages = {
     Shortlist: shortlist,
     "Theme discovery":discoveryPanel, Authors:authorPanel,
+    "Insider buys": insiderPanel,
     "SEC monitor": filingsPanel,
     Transcripts: ()=>callsPanel()+coverage(),
     Interviews:interviews,
@@ -260,7 +261,6 @@ function renderResearch() {
 function recordPanel(t, doc) {
   const q = doc.quarters,
     signal = D.intel.signals[t],
-    buys = doc.buys || [],
     holders = doc.holders || [];
   const events = D.events.filter((x) => x.t === t && x.day >= D.today);
   return (
@@ -321,20 +321,9 @@ function recordPanel(t, doc) {
           .join("") +
         "</details>"
       : "") +
-    (doc.updated
-      ? "<details><summary>Insider and institutional activity</summary><p>Reported purchases in the past 180 days via Yahoo Finance. Verify transactions on Form 4.</p>" +
-        (buys
-          .map(
-            (x) =>
-              "<p>" +
-              date(x.day, true) +
-              " · " +
-              esc(x.person) +
-              " · " +
-              compact(x.shares) +
-              " shares</p>",
-          )
-          .join("") || "<small>No purchases available in this feed.</small>") +
+    (doc.updated || D.insiders?.checks[t]
+      ? "<details><summary>Insider and institutional activity</summary><p>SEC Form 4 purchases over 180 days</p>" +
+        purchaseList(t,true) +
         "<h3>Reported institutional positions</h3>" +
         (holders
           .map(

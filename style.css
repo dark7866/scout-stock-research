@@ -1241,3 +1241,14 @@ form .split label {
 footer{padding:20px 0 38px;color:var(--muted);font-size:14px;line-height:1.6}
 body{font-size:16px}td,.tabs button,.sub,.foot,.date,.small,.link{font-size:14px}
 @media(max-width:680px){td,.tabs button,.date{font-size:12px}.metric span{font-size:12px}}
+
+.insiderList .clusterBox {margin:18px 0;padding:16px 20px;background:#eff8f4;color:#145c45;border-radius:12px}
+.insiderList .clusterBox p {font-size:18px;font-weight:650;margin:6px 0;color:#145c45}
+.insiderList .purchase {padding:18px 0;overflow-wrap:anywhere}
+.insiderList .purchase b,.insiderList .purchase strong {font-size:17px}
+.insiderList .purchase p {margin:7px 0;color:#233b36}
+.insiderList .purchase .link {margin:0}
+.insiderList .purchase small {display:block;margin-top:7px}
+.insiderList .purchase .split {gap:10px;flex-wrap:wrap}
+.insiderList .purchase .inline {min-width:0;flex-wrap:wrap}
+.insiderList .tag {white-space:normal;overflow-wrap:anywhere}

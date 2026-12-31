@@ -105,7 +105,7 @@ let D,
   toastTimer,
   polling = false,
   selection = 0;
-const specialTab = () => D &&  (location.hash==="#themes"?"Theme discovery":location.hash==="#authors"?"Authors":"");
+const specialTab = () => D &&  (location.hash==="#insiders"?"Insider buys":location.hash==="#sec"?"SEC monitor":location.hash==="#themes"?"Theme discovery":location.hash==="#authors"?"Authors":"");
 const view = () => specialTab() ? "research" :
   ["watchlist", "earnings", "research"].includes(location.hash.slice(1))
     ? location.hash.slice(1)
@@ -848,7 +848,7 @@ document.addEventListener("click", async (e) => {
         window.scrollTo(0, 0);
         break;
       case "section":
-        history.replaceState(null,"",k==="Theme discovery"?"#themes":k==="Authors"?"#authors":"#research");
+        history.replaceState(null,"",k==="Insider buys"?"#insiders":k==="SEC monitor"?"#sec":k==="Theme discovery"?"#themes":k==="Authors"?"#authors":"#research");
         section = k;
         selectedTicker = "All";
         render();
@@ -968,7 +968,7 @@ document.addEventListener("change", (e) => {
   }
 });
 window.onhashchange = () => {
-  if(location.hash==="#research" && ["Authors","Theme discovery"].includes(section))section="Shortlist";
+  if(location.hash==="#research" && ["Authors","Theme discovery","Insider buys"].includes(section))section="Shortlist";
   modal.close();
   filter = "all";
   page = 0;
