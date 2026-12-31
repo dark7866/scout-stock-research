@@ -1267,3 +1267,10 @@ body{font-size:16px}td,.tabs button,.sub,.foot,.date,.small,.link{font-size:14px
 .leadTile:first-child{background:#f2faf6;border-color:#c1e3d4}
 .front>.leadTile{margin-top:14px}
 @media(max-width:900px){.leadTiles{grid-template-columns:1fr}.front .sectors{flex-wrap:wrap;padding-bottom:6px}.sectors button{flex-shrink:0}}
+
+.screenGuide{padding:16px 22px;background:#f6faf9;font-size:14px;line-height:1.5}
+.screenGuide p{margin:6px 0}.screenGuide>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.screenGuide button{display:block;background:white;border:1px solid var(--line);border-radius:12px;text-align:left;padding:14px;white-space:normal;line-height:1.5;height:auto;font-size:13px;color:inherit;overflow-wrap:anywhere}
+.screenGuide button:hover{border-color:var(--green)}.screenGuide span{display:block;margin-top:4px;font-weight:400}.screenGuide strong{color:var(--green)}
+.stocks td .gapNote{display:block;font-size:11px;max-width:126px;white-space:normal;line-height:1.35;margin:4px 0;overflow-wrap:anywhere}
+@media(max-width:750px){.screenGuide>div{grid-template-columns:1fr}.screenGuide{padding:14px}.stocks td .gapNote{max-width:84px}}

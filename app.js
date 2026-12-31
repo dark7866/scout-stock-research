@@ -197,7 +197,7 @@ function tests(r) {
     ],
     [
       "Shares available",
-      r.float_shares < c.max_float,
+      r.float_shares > 0 && r.float_shares < c.max_float,
       compact(r.float_shares),
       "Target fewer than " +
         compact(c.max_float) +
@@ -205,7 +205,7 @@ function tests(r) {
     ],
     [
       "Revenue growth",
-      r.growth > c.min_growth,
+      r.growth != null && r.growth > c.min_growth,
       pct(r.growth, true),
       "Target growth for quarterly sales is more than " +
         pct(c.min_growth) +
@@ -224,7 +224,7 @@ function tests(r) {
     ],
     [
       "Trading activity",
-      r.price >= r.high * (1 - c.max_drawdown) || r.rvol > c.min_rvol,
+      r.high > 0 && r.price >= r.high * (1 - c.max_drawdown) || r.rvol > c.min_rvol,
       vol(r.rvol) + " volume",
       "Within " +
         pct(c.max_drawdown) +
@@ -373,6 +373,7 @@ function table() {
           .join("") +
         "</div>") +
     "</div>" +
+    screenGuide(list) +
     (list.length
       ? "<table><thead><tr>" +
         head
@@ -428,7 +429,7 @@ function table() {
               '">' +
               (n === 5 ? icon("CircleCheck", 14) : "") +
               n +
-              "/5</span>" +
+              "/5</span>" + checkNote(r) +
               (D.scores[r.t]
                 ? "<small>AI " + D.scores[r.t] + "/25</small>"
                 : "") +
