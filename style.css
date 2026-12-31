@@ -1254,3 +1254,16 @@ body{font-size:16px}td,.tabs button,.sub,.foot,.date,.small,.link{font-size:14px
 .insiderList .tag {white-space:normal;overflow-wrap:anywhere}
 
 #tip {display:grid;gap:12px;max-width:740px;margin-bottom:18px} #tip input,#tip textarea{width:100%;min-width:0} #tip button{justify-self:start} #tip label{display:grid;gap:6px} #tipResults summary{cursor:pointer} #tipResults .rule{padding:14px 0}
+.front{margin:0 0 20px;overflow-wrap:anywhere}
+.front>p,.leadName{color:var(--muted);line-height:1.5}
+.front .sectors{margin:16px 0;gap:7px}
+.leadTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.leadTile{border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;display:flex;flex-direction:column}
+.leadTile h3{font-size:23px;letter-spacing:-.65px;margin:10px 0 0}
+.leadTile small{color:var(--green);font-weight:600}
+.leadTile .inline{margin:10px 0 4px}
+.leadTile p{font-size:14px;line-height:1.55;margin:7px 0}
+.leadTile>.link{margin:auto 0 0;padding-top:12px}
+.leadTile:first-child{background:#f2faf6;border-color:#c1e3d4}
+.front>.leadTile{margin-top:14px}
+@media(max-width:900px){.leadTiles{grid-template-columns:1fr}.front .sectors{flex-wrap:wrap;padding-bottom:6px}.sectors button{flex-shrink:0}}

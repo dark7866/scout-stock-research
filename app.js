@@ -598,7 +598,7 @@ function render() {
       'id="scan" ' + (D.job.busy ? "disabled" : ""),
     ) +
     "</div></div>" +
-    (v === "overview" ? metrics() + (D.intel ? banner() : "") : "") +
+    (v === "overview" ? frontPanel()+metrics() + (D.intel ? banner() : "") : "") +
     '<div class="grid">' +
     (v === "earnings" ? calendar(true) + publicSources() : table() + calendar()) +
     "</div>";
@@ -792,13 +792,14 @@ function search() {
   const input = $("#query");
   input.oninput = () => {
     const q = input.value.trim().toUpperCase();
+    const external=researchNames(q);
     const matches = D.rows
       .filter((r) => (r.t + " " + name(r.t)).toUpperCase().includes(q))
       .sort(
         (a, b) =>
           Number(b.t === q) - Number(a.t === q) || checks(b) - checks(a),
       );
-    $("#results").innerHTML =
+    $("#results").innerHTML = external.map(profileLink).join("")+
       matches
         .slice(0, 7)
         .map((r) =>
@@ -814,7 +815,7 @@ function search() {
           ),
         )
         .join("") +
-      (matches.length?"":"<p>No matching stock in this published snapshot.</p>");
+      (matches.length||external.length?"":"<p>No matching stock in this published snapshot.</p>");
   };
   input.oninput();
   input.focus();
@@ -942,7 +943,7 @@ document.addEventListener("submit", async (e) => {
     submit = e.submitter;
   try {
     if (form.id === "lookup") {
-      $("#results button")?.click();
+      $("#results button, #results [data-profile]")?.click();
       return;
     }
     if (form.id === "prefs") {

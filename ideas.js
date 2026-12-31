@@ -19,7 +19,7 @@ function tipResults(items){
  }).join('');
 }
 function ideaPanel(){
- const cards=D.opportunities?.cards||[];
+ const cards=discovered();
  const signals=(D.discovery?.groups||[]).flatMap(g=>{
   const hit=g.matches.find(m=>m.eligible && m.filing && g.examples.length);
   if(!hit)return [];
