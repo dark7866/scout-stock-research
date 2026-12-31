@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scout · Stock research</title>
+    <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="snapshot.js"></script><script defer src="icons.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="voices.js"></script>
+    <script defer src="discovery.js"></script>
+    <script defer src="research.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#overview"
+          ><img src="mark.svg" alt="" />Scout</a
+        >
+        <nav></nav>
+        <div class="tools">
+          <button class="search" data-do="search" aria-label="Search companies">
+            <span>Search companies</span> <kbd>/</kbd></button
+          ><button class="icon" title="How Scout works" data-do="help"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap"><p class="empty">Loading your stocks…</p></main>
+    <dialog id="modal"></dialog>
+    <div role="status" id="toast"></div>
+  <footer class="wrap">Public research snapshot · Yahoo Finance and issuer disclosures · For research only. Verify dates and original filings before making decisions.</footer></body>
+</html>
