@@ -184,21 +184,13 @@ function topicPanel(g) {
     "</div></div></details>"
   );
 }
-function publicOptics() {
- return '<section class="panel pad discover"><h2>Supply chain watch · optical components</h2><p>Two companies outside the US shortlist illustrate how a shortage can affect suppliers differently.</p><div class="researchGrid">'+
- '<article class="sourceQuote"><b>SIVE.ST · Sivers Semiconductors</b><p>The Stockholm-listed company announced a $5.8 million initial order from WT Microelectronics for 100 mW lasers. Watch for qualification, shipments and recognized revenue in 2027.</p>'+
- link("https://www.sivers-semiconductors.com/press/sivers-semiconductors-announces-5-8m-initial-inp-laser-purchase-order-from-wt-microelectronics/","Dec 22 issuer release")+'</article>'+
- '<article class="sourceQuote"><b>AXTI · AXT</b><p>AXT manufactures indium phosphide substrates. In November it reported that some orders were awaiting export permits. Check shipments and margins before assuming higher demand improves profits.</p>'+
- link("https://cdn.yahoofinance.com/prod/sec-filings/0001051627/000143774926036542/axti20261101_10q.htm","Nov 12 Form 10-Q")+'</article></div></section>';
-}
-
 function discoveryPanel(){
  const d=D.discovery;
- return '<section class="panel pad discover"><div class="split"><h2>Two companies to investigate</h2><small>Research snapshot · '+date(d.updated.slice(0,10),true)+'</small></div>'+
+ return ideaPanel()+'<section class="panel pad discover"><div class="split"><h2>Two companies to investigate</h2><small>Research snapshot · '+date(d.updated.slice(0,10),true)+'</small></div>'+
  '<p>Scout compared '+d.companies+' company profiles with '+d.calls+' recent calls, one interview and '+d.headlines+' headlines across '+d.feeds+' feeds. These companies have evidence of customer testing or delivery. A shared theme alone cannot confirm a customer relationship.</p>'+
  '<div class="inline">'+tags(["AI-assisted research",d.groups.length+" themes"])+'<a class="link" href="#authors">Explore author positions</a></div></section>'+
  '<div class="researchGrid">'+d.picks.map(leadCard).join("")+'</div>'+
- publicOptics()+
+
  '<section class="panel pad discover"><h2>Explore all themes</h2><p>Open a theme to compare industry reporting with companies in the screen. Source links lead to the original reports. Publisher counts can include syndicated coverage.</p>'+d.groups.map(topicPanel).join("")+'</section>';
 }
 function authorRows(query = "", direction = "All") {

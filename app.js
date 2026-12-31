@@ -935,6 +935,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if(e.target.id==="tip")return;
   const form = e.target,
     { t, day } = form.dataset,
     data = Object.fromEntries(new FormData(form)),

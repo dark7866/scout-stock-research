@@ -1252,3 +1252,5 @@ body{font-size:16px}td,.tabs button,.sub,.foot,.date,.small,.link{font-size:14px
 .insiderList .purchase .split {gap:10px;flex-wrap:wrap}
 .insiderList .purchase .inline {min-width:0;flex-wrap:wrap}
 .insiderList .tag {white-space:normal;overflow-wrap:anywhere}
+
+#tip {display:grid;gap:12px;max-width:740px;margin-bottom:18px} #tip input,#tip textarea{width:100%;min-width:0} #tip button{justify-self:start} #tip label{display:grid;gap:6px} #tipResults summary{cursor:pointer} #tipResults .rule{padding:14px 0}
