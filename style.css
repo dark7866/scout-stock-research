@@ -1274,3 +1274,7 @@ body{font-size:16px}td,.tabs button,.sub,.foot,.date,.small,.link{font-size:14px
 .screenGuide button:hover{border-color:var(--green)}.screenGuide span{display:block;margin-top:4px;font-weight:400}.screenGuide strong{color:var(--green)}
 .stocks td .gapNote{display:block;font-size:11px;max-width:126px;white-space:normal;line-height:1.35;margin:4px 0;overflow-wrap:anywhere}
 @media(max-width:750px){.screenGuide>div{grid-template-columns:1fr}.screenGuide{padding:14px}.stocks td .gapNote{max-width:84px}}
+.outlook summary,.callCoverage summary{cursor:pointer;color:var(--green);font-weight:650;padding:9px 0}
+.outlook details p{line-height:1.55;max-width:92ch}
+.callCoverage{margin-top:12px;border-top:1px solid var(--line)}
+.outlook .inline,.callCoverage .inline{flex-wrap:wrap;gap:12px}

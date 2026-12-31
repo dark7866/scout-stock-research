@@ -172,10 +172,10 @@ function eventDetail(t,day){
  '<h3>What to check</h3><p>Compare orders, delivery timelines and margins. Look for quantified results against earlier guidance.</p>'+sources(t)+(row(t)?'<p>'+itemButton(t,"Open stock")+'</p>':""),true)
 }
 function publicSources(){
- return '<div class="panel pad"><h2>Transcript library</h2><p>Compare topics and read the original call transcripts at company websites.</p>'+btn("library","Browse calls","outline")+'</div>'
+ return '<div class="panel pad"><h2>Transcript library</h2><p>Compare topics and read the original call transcripts from issuers and Stock Analysis.</p>'+btn("library","Browse calls","outline")+'</div>'
 }
 function callsPanel(){
- return '<div class="panel pad"><h2>'+D.intel.calls.length+' issuer transcripts</h2><p>Review the topics mentioned on each call, then open the issuer’s transcript for the complete remarks.</p>'+D.intel.calls.map(c=>'<div class="rule split">'+callButton(c.t,c.day,c.t+' · '+date(c.day,true))+'<div class="inline">'+tags(c.topics)+'</div></div>').join('')+'</div>'
+ return '<div class="panel pad"><h2>'+D.intel.calls.length+' call transcripts</h2><p>Review the topics mentioned on each call, then open the transcript for the complete remarks.</p>'+D.intel.calls.map(c=>'<div class="rule split">'+callButton(c.t,c.day,c.t+' · '+date(c.day,true))+'<div class="inline">'+tags(c.topics)+'</div></div>').join('')+'</div>'
 }
 function themesPanel(){
  return '<div class="panel pad"><h2>Topics across earnings calls</h2><p>Companies below use related terms in their business descriptions. Check the filings for evidence of orders and actual constraints.</p></div>'+D.intel.topics.map(g=>'<section class="panel pad"><h2>'+esc(g.topic)+'</h2><p class="inline">'+g.calls.map(c=>callButton(c.t,c.day,c.t+" · "+date(c.day,true))).join('')+'</p><div class="inline">'+(g.leads.map(t=>itemButton(t,t)).join('')||"No matching descriptions")+'</div></section>').join('')
@@ -599,9 +599,9 @@ function render() {
       'id="scan" ' + (D.job.busy ? "disabled" : ""),
     ) +
     "</div></div>" +
-    (v === "overview" ? frontPanel()+metrics() + (D.intel ? banner() : "") : "") +
+    (v === "overview" ? outlookPanel()+frontPanel()+metrics() + (D.intel ? banner() : "") : "") +
     '<div class="grid">' +
-    (v === "earnings" ? calendar(true) + publicSources() : table() + calendar()) +
+    (v === "earnings" ? '<section class="panel pad front">'+callCoverage()+"</section>"+calendar(true) + publicSources() : table() + calendar()) +
     "</div>";
   $("main").querySelectorAll("canvas").forEach(landscape);
 }

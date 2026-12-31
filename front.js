@@ -91,3 +91,17 @@ function nextQuestion(r){
  if(/trading range/.test(risks))return "The price swung widely. Check whether volume stayed high after the initial move.";
  return "Check whether sales are turning into operating cash flow and whether shares outstanding rose.";
 }
+
+function callCoverage(){
+ const peers="MSFT NVDA AMZN GOOGL META AVGO ETN VRT AAPL AMD TSM ASML INTC ORCL TSLA".split(" ");
+ const calls=D.intel.calls.filter(x=>peers.includes(x.t));
+ const missing=peers.filter(t=>!calls.some(x=>x.t===t));
+ return '<details class="callCoverage"><summary>'+calls.length+' calls from '+(peers.length-missing.length)+' of '+peers.length+' large companies · Browse transcripts</summary>'+
+ (missing.length?'<p>Missing transcripts · '+missing.join(", ")+'</p>':'')+
+ peers.map(t=>'<div class="rule inline"><b>'+t+'</b>'+calls.filter(x=>x.t===t).map(x=>x.source?.startsWith("https://")?link(x.source,x.day):esc(x.day)).join(" ")+'</div>').join("")+'</details>';
+}
+function outlookPanel(){
+ const r=D.outlook;
+ return '<section class="panel pad front outlook"><div class="split"><h2>AI research briefing</h2><small>'+esc(r?r.day+" · "+r.model:"Pending")+'</small></div><p>Selected call excerpts, filings and news. Check the sources before acting. A shared trend alone cannot establish a supplier relationship.</p>'+
+ (r?.themes||[]).map((x,i)=>'<details class="rule" '+(i?'':'open')+'><summary>'+esc(x.industry)+'</summary><p>'+esc(x.takeaway)+'</p><p><b>Watch next</b> '+esc(x.check)+'</p><div class="inline">'+x.sources.filter(a=>a.url.startsWith("https://")).map(a=>link(a.url,a.label+" · "+a.day)).join("")+'</div></details>').join("")+callCoverage()+'</section>';
+}
