@@ -107,7 +107,7 @@ let D,
   selection = 0;
 const specialTab = () => D &&  (location.hash==="#insiders"?"Insider buys":location.hash==="#sec"?"SEC monitor":location.hash==="#themes"?"Theme discovery":location.hash==="#authors"?"Authors":"");
 const view = () => specialTab() ? "research" :
-  ["watchlist", "earnings", "research"].includes(location.hash.slice(1))
+  ["watchlist", "earnings", "research", "biotech"].includes(location.hash.slice(1))
     ? location.hash.slice(1)
     : "overview";
 const row = (t) => D.rows.find((r) => r.t === t);
@@ -542,6 +542,7 @@ function render() {
   $("nav").innerHTML = [
     ["Overview", "LayoutGrid"],
     ["Research", "BookOpen"],
+    ["Biotech", "Activity"],
     ["Watchlist", "Bookmark"],
     ["Earnings", "CalendarDays"],
   ]
@@ -557,6 +558,7 @@ function render() {
         "</a>",
     )
     .join("");
+  if (v === "biotech") return renderBio();
   if (v === "research" && D.intel) return renderResearch();
   const titles = {
     overview: "Market overview",
@@ -599,7 +601,7 @@ function render() {
       'id="scan" ' + (D.job.busy ? "disabled" : ""),
     ) +
     "</div></div>" +
-    (v === "overview" ? outlookPanel()+frontPanel()+metrics() + (D.intel ? banner() : "") : "") +
+    (v === "overview" ? (location.hash==="#overview"||!location.hash?bioHome():"")+outlookPanel()+frontPanel()+metrics() + (D.intel ? banner() : "") : "") +
     '<div class="grid">' +
     (v === "earnings" ? '<section class="panel pad front">'+callCoverage()+"</section>"+calendar(true) + publicSources() : table() + calendar()) +
     "</div>";
